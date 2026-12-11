@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario | Las Delicias Express</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+<header class="encabezado">
+    <div>
+        <p class="marca">LAS DELICIAS EXPRESS</p>
+        <h1>Administración de productos</h1>
+        <p class="subtitulo">Control de inventario de la cafetería</p>
+    </div>
+    <span class="etiqueta">Módulo web</span>
+</header>
+
+<main class="contenedor">
+    <section class="panel formulario-panel">
+        <div class="titulo-panel">
+            <div>
+                <p class="sobrelinea">GESTIÓN DE INVENTARIO</p>
+                <h2 id="tituloFormulario">Registrar producto</h2>
+            </div>
+            <span class="icono">＋</span>
+        </div>
+
+        <form id="productoForm">
+            <input type="hidden" id="productoId">
+            <div class="campos">
+                <label>Nombre del producto
+                    <input id="nombre" maxlength="100" required placeholder="Ej. Café americano">
+                </label>
+                <label>Categoría
+                    <select id="categoria" required>
+                        <option value="">Seleccione una categoría</option>
+                        <option>Bebidas calientes</option>
+                        <option>Bebidas frías</option>
+                        <option>Panadería</option>
+                        <option>Postres</option>
+                        <option>Alimentos</option>
+                        <option>Otros</option>
+                    </select>
+                </label>
+                <label>Precio (COP)
+                    <input id="precio" type="number" min="0.01" step="0.01" required placeholder="5000">
+                </label>
+                <label>Existencias
+                    <input id="stock" type="number" min="0" step="1" required placeholder="10">
+                </label>
+                <label class="ancho-completo">Descripción
+                    <textarea id="descripcion" maxlength="300" rows="2" placeholder="Descripción opcional"></textarea>
+                </label>
+            </div>
+            <div class="acciones">
+                <button class="boton-principal" type="submit" id="guardarBtn">Guardar producto</button>
+                <button class="boton-secundario oculto" type="button" id="cancelarBtn">Cancelar edición</button>
+            </div>
+            <p id="mensaje" role="status"></p>
+        </form>
+    </section>
+
+    <section class="panel listado-panel">
+        <div class="titulo-panel listado-titulo">
+            <div>
+                <p class="sobrelinea">PRODUCTOS REGISTRADOS</p>
+                <h2>Inventario actual</h2>
+            </div>
+            <span class="contador" id="contador">0 productos</span>
+        </div>
+        <div class="tabla-contenedor">
+            <table>
+                <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Categoría</th>
+                    <th>Precio</th>
+                    <th>Existencias</th>
+                    <th>Acciones</th>
+                </tr>
+                </thead>
+                <tbody id="tablaProductos">
+                <tr><td colspan="5" class="vacio">Cargando inventario...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<footer>Proyecto formativo · Sistema de Gestión para Cafetería Las Delicias Express</footer>
+<script src="/js/app.js"></script>
+</body>
+</html>
